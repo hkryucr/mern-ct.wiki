@@ -12,9 +12,10 @@
 | `zipcode`              | string                |                         |
 | `birthday`             | date                  |                         |
 | `food_restriction`     | Schema.Types.ObjectId | ref: "foodRestrictions" |
+| `groups`               | Schema.Types.ObjectId | ref: "groups"           |
 | `monetary_restriction` | string                | 1-4                     |
 | `created_at`           | datetime              | not null                |
-| `updated_at`           | datetime              | not null               
+| `updated_at`           | datetime              | not null                |
 
 ## `businesses`
 | column name            | data type | details                   |
@@ -41,3 +42,47 @@
 | `created_at`           | datetime  | not null                  |
 | `updated_at`           | datetime  | not null                  |
 
+## `groups`
+
+| column name          | data type             | details                          |
+|----------------------|-----------------------|----------------------------------|
+| id                   | integer               | not null, primary key            |
+| group_name           | string                | not null                         |
+| start_time           | date                  | not null                         |
+| end_time             | date                  | not null                         |
+| users                | Schema.Types.ObjectId | ref: users                       |
+| food_restriction     | Schema.Types.ObjectId | ref: "foodRestrictions"          |
+| monetary_restriction | string                | 1-4                              |
+| is_split             | boolean               | not null // let's check this out |
+| voted_businesses     | hash                  | key: businessId, value: counts   |
+| `created_at`         | datetime              | not null                         |
+| `updated_at`         | datetime              | not null                         |
+
+## `hours`
+| column name    | data type | details                         |
+|----------------|-----------|---------------------------------|
+| `id`           | integer   | not null, primary key           |
+| `is_overnight` | boolean   | not null                        |
+| `start`        | string    | not null                        |
+| `end`          | string    | not null                        |
+| `day`          | integer   | not null                        |
+| `business_id`  | integer   | not null, indexed, foreign key  |
+| `created_at`   | datetime  | not null                        |
+| `updated_at`   | datetime  | not null                        |
+
+## `categories`
+| column name       | data type | details               |
+|-------------------|-----------|-----------------------|
+| `id`              | integer   | not null, primary key |
+| `name`            | string    | not null              |
+| `created_at`      | datetime  | not null              |
+| `updated_at`      | datetime  | not null              |
+
+## `categorizing`
+| column name       | data type | details                        |
+|-------------------|-----------|--------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `business_id`     | integer   | not null, indexed, foreign key |
+| `category_id`     | integer   | not null, indexed, foreign key |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
