@@ -21,8 +21,8 @@
 | `id`                   | integer   | not null, primary key     |
 | `business_name`        | string    | not null, indexed         |
 | `yelp_url`             | string    |                           |
-| `coordinate_latitude`  | float     | not null, indexed         |
-| `coordinate_longitude` | float     | not null, indexed         |
+| `latitude`  | float     | not null, indexed         |
+| `longitude` | float     | not null, indexed         |
 | `categories`           | Schema.Types.ObjectId    | ref: categories|
 | `hours`                | Schema.Types.ObjectId    | ref: hours |
 | `phone`                | string    | not null                  |
