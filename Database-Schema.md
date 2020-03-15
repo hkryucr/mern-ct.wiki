@@ -1,6 +1,7 @@
 # Database Schema
 
 - users
+```
 | column name          | data type             | details                |
 |----------------------|-----------------------|------------------------|
 | id                   | integer               | not null, primary key  |
@@ -11,3 +12,4 @@
 | birthday             | date                  |                        |
 | food_restriction     | Schema.Types.ObjectId | ref: "foodRestriction" |
 | monetary_restriction | integer               | 1-4                    |
+```
