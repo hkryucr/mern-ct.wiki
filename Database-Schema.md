@@ -24,8 +24,10 @@
 | `yelp_url`             | string    |                           |
 | `coordinate_latitude`  | string    | not null, indexed         |
 | `coordinate_longitude` | string    | not null, indexed         |
-| `categories`           | Schema.Types.ObjectId    | ref: categories         |
+| `categories`           | Schema.Types.ObjectId    | ref: categories|
+| `hours`                | Schema.Types.ObjectId    | ref: hours |
 | `phone`                | string    | not null                  |
+| `review_count`         | integer   | not null                  |
 | `price`                | string    | not null                  |
 | `rating`               | string    | not null                  |
 | `zipcode`              | string    | not null                  |
@@ -35,12 +37,7 @@
 | `address1`             | string    | not null                  |
 | `address2`             | string    |                           |
 | `address3`             | string    |                           |
-| `is_claimed`           | boolean   | not null                  |
 | `is_closed`            | boolean   | not null                  |
 | `created_at`           | datetime  | not null                  |
 | `updated_at`           | datetime  | not null                  |
-
-* index on `business_name`
-* index on `coordinate_latitude`
-* index on `coordinate_longitude`
 
