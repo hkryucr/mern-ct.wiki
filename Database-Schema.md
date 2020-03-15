@@ -10,9 +10,9 @@
 | `password`             | string                | not null                |
 | `zipcode`              | string                |                         |
 | `birthday`             | date                  |                         |
-| `food_restriction`     | Schema.Types.ObjectId | ref: "foodRestrictions" |
-| `groups`               | Schema.Types.ObjectId | ref: "groups"           |
-| `monetary_restriction` | string                | 1-4                     |
+| `food_restriction`     | Schema.Types.ObjectId | not null, ref: "foodRestrictions" |
+| `groups`               | Schema.Types.ObjectId | not null, ref: "groups"           |
+| `monetary_restriction` | string                | not null, length: { min: 1, max: 4 } |
 | `created_at`           | datetime              | not null                |
 | `updated_at`           | datetime              | not null                |
 
