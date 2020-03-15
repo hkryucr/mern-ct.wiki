@@ -145,8 +145,22 @@
                 foodRestrictionId: 3,
             },
         },
-        
-
+        groups: {
+            1: {
+                id: 1,
+                groupName: "app academy",
+                startTime: "04-01-2020 10am",
+                endTime: "04-01-2020 1pm",
+                users: [1231231231242, 1231231231434],
+                foodRestriction: [1231231231442, 1231231331434],
+                monetaryRestriction: "$$",
+                isSplit: true,
+                votedBusinesses: {
+                   "1231231231242": 2,
+                   "1231231231445": 1,
+                }
+            }
+        }
     },
     ui: {
         loading: true / false
