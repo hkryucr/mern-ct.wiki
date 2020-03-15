@@ -13,8 +13,7 @@
 | `food_restriction`     | Schema.Types.ObjectId | not null, ref: "foodRestrictions" |
 | `groups`               | Schema.Types.ObjectId | not null, ref: "groups"           |
 | `monetary_restriction` | string                | not null, length: { min: 1, max: 4 } |
-| `created_at`           | datetime              | not null                |
-| `updated_at`           | datetime              | not null                |
+| `created_at`           | date              | not null                |
 
 ## `businesses`
 | column name            | data type | details                   |
