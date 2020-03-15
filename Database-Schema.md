@@ -90,10 +90,11 @@
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
-| id          | integer   | not null, primary key |
-| restriction | string    | not null              |
+| `id`          | integer   | not null, primary key |
+| `restriction` | string    | not null              |
 | `created_at`| datetime  | not null              |
 | `updated_at`| datetime  | not null              |
+
 ## `food_restricting`
 | column name       | data type | details                        |
 |-------------------|-----------|--------------------------------|
