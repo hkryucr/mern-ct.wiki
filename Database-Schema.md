@@ -36,7 +36,7 @@
 | `address1`             | string    | not null                  |
 | `address2`             | string    |                           |
 | `address3`             | string    |                           |
-| `is_closed`            | boolean   | not null                  |
+| `is_closed`            | boolean   |                           |
 | `created_at`           | datetime  | not null                  |
 | `updated_at`           | datetime  | not null                  |
 
