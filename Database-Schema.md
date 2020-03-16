@@ -20,7 +20,7 @@
 |------------------------|-----------|---------------------------|
 | `id`                   | integer   | not null, primary key     |
 | `business_name`        | string    | not null, indexed         |
-| `yelp_url`             | string    |                           |
+| `yelp_url`             | string    | not null                  |
 | `latitude`  | float     | not null, indexed         |
 | `longitude` | float     | not null, indexed         |
 | `categories`           | Schema.Types.ObjectId    | ref: categories|
