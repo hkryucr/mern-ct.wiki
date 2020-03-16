@@ -64,7 +64,7 @@
 | `start`        | string    | not null                        |
 | `end`          | string    | not null                        |
 | `day`          | number    | not null                        |
-| `business_id`  | Schema.Types.ObjectId   | not null, ref: "businesses" |
+| `business_id`  | Schema.Types.ObjectId   | not null, ref: "businesses", foreign key |
 | `created_at`   | datetime  | not null                        |
 
 ## `categories`
