@@ -4,7 +4,7 @@
 
 | column name            | data type             | details                |
 |------------------------|-----------------------|------------------------|
-| `id`                   | integer               | not null, primary key  |
+| `id`                   | number                | not null, primary key  |
 | `username`             | string                | not null                |
 | `email`                | string                | not null                |
 | `password`             | string                | not null                |
@@ -48,7 +48,7 @@
 | group_name           | string                | not null                         |
 | start_time           | date                  | not null                         |
 | end_time             | date                  | not null                         |
-| users                | Schema.Types.ObjectId | ref: users                       |
+| users                | Schema.Types.ObjectId | ref: "users"                     |
 | food_restriction     | Schema.Types.ObjectId | ref: "foodRestrictions"          |
 | monetary_restriction | string                | 1-4                              |
 | is_split             | boolean               | not null // let's check this out |
@@ -59,31 +59,28 @@
 ## `hours`
 | column name    | data type | details                         |
 |----------------|-----------|---------------------------------|
-| `id`           | integer   | not null, primary key           |
+| `id`           | number    | not null, primary key           |
 | `is_overnight` | boolean   | not null                        |
 | `start`        | string    | not null                        |
 | `end`          | string    | not null                        |
-| `day`          | integer   | not null                        |
-| `business_id`  | integer   | not null, indexed, foreign key  |
+| `day`          | number    | not null                        |
+| `business_id`  | Schema.Types.ObjectId   | not null, ref: "businesses" |
 | `created_at`   | datetime  | not null                        |
-| `updated_at`   | datetime  | not null                        |
 
 ## `categories`
 | column name       | data type | details               |
 |-------------------|-----------|-----------------------|
-| `id`              | integer   | not null, primary key |
+| `id`              | number    | not null, primary key |
 | `name`            | string    | not null              |
-| `created_at`      | datetime  | not null              |
-| `updated_at`      | datetime  | not null              |
+| `created_at`      | date      | not null              |
 
 ## `categorizing`
 | column name       | data type | details                        |
 |-------------------|-----------|--------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `business_id`     | integer   | not null, indexed, foreign key |
-| `category_id`     | integer   | not null, indexed, foreign key |
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
+| `id`              | number   | not null, primary key          |
+| `business_id`     | number   | not null, indexed, foreign key |
+| `category_id`     | number   | not null, indexed, foreign key |
+| `created_at`      | date.     | not null                       |
 
 ## `food_restrictions`
 
