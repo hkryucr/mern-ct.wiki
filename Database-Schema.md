@@ -78,8 +78,8 @@
 | column name       | data type | details                        |
 |-------------------|-----------|--------------------------------|
 | `id`              | number   | not null, primary key          |
-| `business_id`     | number   | not null, indexed, foreign key |
-| `category_id`     | number   | not null, indexed, foreign key |
+| `business_id`     | Schema.Types.ObjectId   | not null, ref: "businesses", foreign key |
+| `category_id`     | Schema.Types.ObjectId   | not null, ref: "categories", foreign key |
 | `created_at`      | date.     | not null                       |
 
 ## `food_restrictions`
